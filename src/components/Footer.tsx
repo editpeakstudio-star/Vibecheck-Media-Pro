@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Instagram, MessageSquare, ArrowUp, Sparkles } from 'lucide-react';
+import { Mail, Instagram, MessageSquare, ArrowUp } from 'lucide-react';
 import { BRAND, SERVICES, getWhatsAppUrl } from '../data/agencyData';
 import { soundManager } from '../utils/audio';
 
@@ -117,11 +117,6 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#services" onClick={(e) => handleScrollTo(e, '#services')} className="hover:text-[#00D9FF] transition-colors">
                   Services
-                </a>
-              </li>
-              <li>
-                <a href="#portfolio" onClick={(e) => handleScrollTo(e, '#portfolio')} className="hover:text-[#00D9FF] transition-colors">
-                  Work
                 </a>
               </li>
               <li>

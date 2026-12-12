@@ -9,18 +9,6 @@ export interface ServiceItem {
   whatsappMessage: string;
 }
 
-export interface PortfolioProject {
-  id: string;
-  title: string;
-  category: 'Video Editing' | 'Graphic Designing' | 'Web Development' | 'Social Media Creatives';
-  description: string;
-  image: string;
-  tags: string[];
-  metrics: string;
-  clientType: string;
-  deliverables: string[];
-}
-
 export interface ProcessStep {
   number: string;
   phase: string;

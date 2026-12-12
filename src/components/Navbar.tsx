@@ -3,7 +3,6 @@ import {
   Menu,
   X,
   LayoutGrid,
-  Briefcase,
   User,
   Layers,
   ShieldCheck,
@@ -12,7 +11,6 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { BRAND } from '../data/agencyData';
 import { soundManager } from '../utils/audio';
 
 export const Navbar: React.FC = () => {
@@ -30,7 +28,7 @@ export const Navbar: React.FC = () => {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 20);
 
-          const sections = ['home', 'services', 'portfolio', 'about', 'process', 'founder', 'contact'];
+          const sections = ['home', 'services', 'about', 'process', 'founder', 'contact'];
           for (const section of sections) {
             const el = document.getElementById(section);
             if (el) {
@@ -51,10 +49,9 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // 6 Core Menu Items requested: Services, Work, About, Process, Founder, Contact
+  // 5 Core Menu Items: Services, About, Process, Founder, Contact
   const navItems = [
     { label: 'Services', href: '#services', id: 'services', icon: LayoutGrid },
-    { label: 'Work', href: '#portfolio', id: 'portfolio', icon: Briefcase },
     { label: 'About', href: '#about', id: 'about', icon: User },
     { label: 'Process', href: '#process', id: 'process', icon: Layers },
     { label: 'Founder', href: '#founder', id: 'founder', icon: ShieldCheck },
@@ -134,7 +131,7 @@ export const Navbar: React.FC = () => {
             </div>
           </a>
 
-          {/* Desktop Navigation Links (6 All-Inclusive Items) */}
+          {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -199,7 +196,7 @@ export const Navbar: React.FC = () => {
           </div>
         </nav>
 
-        {/* Mobile Dropdown Menu with all 6 Items */}
+        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="mt-2 rounded-2xl bg-[#080E18]/95 backdrop-blur-xl border border-[#1E344A] p-3 shadow-[0_0_40px_rgba(0,217,255,0.2)] animate-in slide-in-from-top-2 duration-200">
             <div className="flex flex-col gap-1.5">

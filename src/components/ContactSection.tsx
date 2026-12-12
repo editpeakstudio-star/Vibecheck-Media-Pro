@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MessageSquare, Instagram, Send, Check, AlertCircle, Sparkles } from 'lucide-react';
+import { Mail, MessageSquare, Instagram, Send, Check, AlertCircle } from 'lucide-react';
 import { BRAND, SERVICES } from '../data/agencyData';
 import { ContactFormData } from '../types';
 import { soundManager } from '../utils/audio';

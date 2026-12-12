@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Instagram, MessageSquare, Check, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { Mail, Instagram, MessageSquare, Check, ArrowRight, ShieldCheck } from 'lucide-react';
 import { BRAND, getWhatsAppUrl } from '../data/agencyData';
 import { soundManager } from '../utils/audio';
 
@@ -30,32 +30,35 @@ export const FounderSection: React.FC = () => {
 
         {/* 2-Column Founder Spotlight Reference Card */}
         <div className="reference-card p-6 sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             
             {/* Left Column: Authentic Founder Portrait Asset */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-2xl overflow-hidden border border-[#1E344A] bg-[#03070D] aspect-[4/3] sm:aspect-square group">
-                <img
-                  src={BRAND.founderBannerImage}
-                  alt="Ravi Chauhan - Founder of VibeCheck Media"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  loading="eager"
-                  decoding="async"
-                  width="600"
-                  height="600"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080E18] via-transparent to-transparent opacity-75" />
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-2xl overflow-hidden border border-[#1E344A] hover:border-[#00D9FF]/60 transition-colors duration-250 bg-[#03070D] shadow-[0_0_30px_-8px_rgba(0,217,255,0.28)]">
+                <div className="w-full aspect-[16/9] bg-[#03070D] flex items-center justify-center overflow-hidden">
+                  <img
+                    src={BRAND.founderBannerImage}
+                    alt="Ravi Chauhan - Founder of VibeCheck Media"
+                    className="w-full h-full object-contain object-center"
+                    loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="900"
+                  />
+                </div>
 
                 {/* Corner Mark */}
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101B2A]/90 backdrop-blur-md border border-[#1E344A] text-xs font-mono text-[#F8FAFC]">
-                  <span className="w-2 h-2 rounded-full bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]" />
-                  <span>Ravi Chauhan · Founder</span>
+                <div className="px-4 py-3 bg-[#080E18] border-t border-[#1E344A] flex items-center">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101B2A]/90 backdrop-blur-md border border-[#1E344A] text-xs font-mono text-[#F8FAFC]">
+                    <span className="w-2 h-2 rounded-full bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]" />
+                    <span>Ravi Chauhan · Founder</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Right Column: Founder Narrative & Direct Contact Channels */}
-            <div className="lg:col-span-7 flex flex-col justify-center text-left">
+            <div className="lg:col-span-6 flex flex-col justify-center text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#101B2A] border border-[#1E344A] text-[11px] font-mono text-[#00D9FF] font-bold w-fit mb-4">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#00D9FF]" />
                 <span>FOUNDER & CREATIVE DIRECTOR</span>

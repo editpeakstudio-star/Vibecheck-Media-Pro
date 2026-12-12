@@ -1,5 +1,5 @@
 import React from 'react';
-import { Palette, Compass, TrendingUp, Check, Star } from 'lucide-react';
+import { Palette, Compass, TrendingUp, Star } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
 export const AboutSection: React.FC = () => {

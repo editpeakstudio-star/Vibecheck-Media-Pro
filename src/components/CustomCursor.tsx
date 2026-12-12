@@ -9,10 +9,14 @@ export const CustomCursor: React.FC = () => {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Only enable on desktop with fine mouse pointer
+    // Only enable on desktop with fine mouse pointer and motion allowed
     if (typeof window === 'undefined') return;
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    if (isTouch) return;
+    if (
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
 
     setIsEnabled(true);
 
@@ -22,11 +26,18 @@ export const CustomCursor: React.FC = () => {
     let followerY = -100;
     let rafId: number;
 
+    let lastHovered = false;
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      }
+      const target = e.target as HTMLElement | null;
+      const nextHovered = Boolean(target?.closest('button, a, input, textarea, select, [role="button"]'));
+      if (nextHovered !== lastHovered) {
+        lastHovered = nextHovered;
+        setIsHovered(nextHovered);
       }
     };
 
@@ -44,32 +55,13 @@ export const CustomCursor: React.FC = () => {
     };
     rafId = requestAnimationFrame(animateFollower);
 
-    // Check hovered interactive elements
-    const handleElementHover = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target?.closest('button') ||
-        target?.closest('a') ||
-        target?.closest('input') ||
-        target?.closest('textarea') ||
-        target?.closest('select') ||
-        target?.getAttribute('role') === 'button'
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
-      }
-    };
-
     window.addEventListener('mousemove', onMouseMove, { passive: true });
-    window.addEventListener('mousemove', handleElementHover, { passive: true });
     window.addEventListener('mousedown', onMouseDown, { passive: true });
     window.addEventListener('mouseup', onMouseUp, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mousemove', handleElementHover);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
     };

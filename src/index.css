@@ -73,58 +73,12 @@
   background: #00D9FF;
 }
 
-/* Exact 0.25s (250ms) Smooth Section Reveal Animations */
-.fade-scroll-section {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
-  will-change: opacity, transform;
-}
-
-.fade-scroll-section.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* Reference Design Gradient & Glowing Text */
 .text-cyan-glow {
   background: linear-gradient(110deg, #00D9FF 0%, #55C8F5 50%, #168BFF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 16px rgba(0, 217, 255, 0.45));
-}
-
-.text-silver-white {
-  background: linear-gradient(180deg, #FFFFFF 0%, #B7C4D5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Subtle Shimmer Animation */
-@keyframes textShimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-.animate-text-shimmer {
-  background: linear-gradient(
-    115deg,
-    #00D9FF 0%,
-    #B7C4D5 25%,
-    #FFFFFF 45%,
-    #00D9FF 55%,
-    #168BFF 75%,
-    #00D9FF 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textShimmer 7s ease-in-out infinite;
-  display: inline-block;
 }
 
 /* Reference Service Card Outer Container with Glowing Border (0.25s smooth transitions) */
@@ -238,18 +192,61 @@
   background: radial-gradient(circle, #00D9FF 0%, #168BFF 60%, transparent 80%);
 }
 
+/* Homepage Hero VC Logo (reuses VibeCheckLogo SVG without altering intro styling) */
+.hero-vc-logo.vc-logo {
+  width: clamp(168px, 44vw, 245px);
+  aspect-ratio: 780 / 440;
+  margin: 0 auto;
+}
+
+.hero-vc-logo.vc-logo svg {
+  filter: drop-shadow(0 0 18px rgba(0, 217, 255, 0.42))
+          drop-shadow(0 0 36px rgba(22, 139, 255, 0.24));
+}
+
+.hero-vc-logo-aura {
+  position: absolute;
+  inset: -12% -16%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 217, 255, 0.24) 0%,
+    rgba(22, 139, 255, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(20px);
+}
+
+@keyframes heroLogoFadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-vc-logo-enter {
+  opacity: 0;
+  transform: scale(0.92) translateY(6px);
+  will-change: opacity, transform;
+}
+
+.hero-vc-logo-enter.is-ready {
+  animation: heroLogoFadeZoom 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
-  .fade-scroll-section {
+  .hero-vc-logo-enter,
+  .hero-vc-logo-enter.is-ready {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
-  }
-  .animate-text-shimmer {
-    animation: none;
-    background-position: 0% center;
+    animation: none !important;
   }
   .reference-card,
   .feature-capsule,

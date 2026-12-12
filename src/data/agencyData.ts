@@ -1,4 +1,4 @@
-import { ServiceItem, PortfolioProject, ProcessStep, WhyChooseItem } from '../types';
+import { ServiceItem, ProcessStep, WhyChooseItem } from '../types';
 
 export const BRAND = {
   name: 'VibeCheck Media',
@@ -204,74 +204,5 @@ export const PROCESS_STEPS: ProcessStep[] = [
     description: 'We deliver final high-resolution assets, coordinate deployment or scheduling, collect viewer feedback, and optimize for sustained growth.',
     deliverables: ['Final Asset Handover', 'Publishing Alignment', 'Performance Review & Next Steps'],
     icon: 'Rocket',
-  },
-];
-
-export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
-  {
-    id: 'proj-1',
-    title: 'Hyper-Growth Short-Form Reel Campaign',
-    category: 'Video Editing',
-    description: 'A multi-part short-form video series with cinematic sound design, dynamic zooms, retention-engineered hooks, and motion graphics that generated explosive engagement.',
-    image: '/assets/aistudio/selected-video-editing.webp',
-    tags: ['Reels', 'Motion Design', 'Sound Synthesis'],
-    metrics: '+340% View Duration',
-    clientType: 'Tech & Lifestyle Creator',
-    deliverables: ['30 Short-Form Reels', 'Custom Sound FX Package', 'Thumbnail Variants'],
-  },
-  {
-    id: 'proj-2',
-    title: 'Futuristic Web Experience & Landing Engine',
-    category: 'Web Development',
-    description: 'High-speed, responsive agency web application featuring dark glassmorphism, interactive 3D spatial elements, and conversion-optimized sales funnels.',
-    image: '/assets/aistudio/web-development-landing.webp',
-    tags: ['NextGen Web', 'Tailwind', 'Interactive 3D'],
-    metrics: '99/100 Performance Score',
-    clientType: 'Digital Agency / SaaS',
-    deliverables: ['Custom Web Architecture', 'Mobile Responsive Engine', 'WhatsApp Conversion Funnel'],
-  },
-  {
-    id: 'proj-3',
-    title: 'Signature Visual Identity & Social Kit',
-    category: 'Graphic Designing',
-    description: 'Comprehensive branding system with neon ultraviolet accents, typography guidelines, social carousel templates, and high-CTR thumbnail assets.',
-    image: '/assets/aistudio/graphic-design-showcase.webp',
-    tags: ['Brand Identity', 'Typography', 'Thumbnail Design'],
-    metrics: '12.8% Average CTR',
-    clientType: 'E-commerce & Brand Founder',
-    deliverables: ['Brand Design Guidelines', '40+ Social Post Templates', 'Thumbnail Master Kit'],
-  },
-  {
-    id: 'proj-4',
-    title: 'Omnichannel Content Growth Blueprint',
-    category: 'Social Media Creatives',
-    description: 'End-to-end social media handling and creative scheduling architecture delivering consistent weekly presence, viral reels, and community growth.',
-    image: '/assets/aistudio/IMG-20261116-WA0006_acdd7f18.jpg',
-    tags: ['Social Management', 'Audience Building', 'Content Calendar'],
-    metrics: '+180% Follower Growth',
-    clientType: 'Growth Brand',
-    deliverables: ['Monthly Content Calendar', 'Daily Engagement Schedule', 'Weekly Analytics Reports'],
-  },
-  {
-    id: 'proj-5',
-    title: 'Cinematic Commercial & Brand Story Reel',
-    category: 'Video Editing',
-    description: 'High-production 4K video editing for a brand reveal, combining color grading, kinetic typography, and dramatic orchestral electronic pacing.',
-    image: '/assets/aistudio/IMG-20261116-WA0006_acdd7f18.jpg',
-    tags: ['4K Video Editing', 'Color Grading', 'Storytelling'],
-    metrics: '2.1M+ Total Impressions',
-    clientType: 'D2C Consumer Brand',
-    deliverables: ['Brand Reveal Video', 'Cutdowns (15s, 30s, 60s)', 'Audio Mix Master'],
-  },
-  {
-    id: 'proj-6',
-    title: 'High-Impact Thumbnail & Carousel Suite',
-    category: 'Graphic Designing',
-    description: 'Attention-grabbing YouTube thumbnails and Instagram informative carousel decks designed to maximize click-through rate and bookmarks.',
-    image: '/assets/aistudio/IMG-20261116-WA0005_062f2d47.jpg',
-    tags: ['CTR Optimization', 'Graphic System', 'Carousels'],
-    metrics: '+85% Click-Through Uplift',
-    clientType: 'Content Creator',
-    deliverables: ['15 YouTube Thumbnails', '10 Multi-slide Carousels', 'Figma Source Assets'],
   },
 ];

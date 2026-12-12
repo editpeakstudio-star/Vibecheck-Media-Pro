@@ -12,7 +12,6 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
-import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
 import { FounderSection } from './components/FounderSection';
 import { ContactSection } from './components/ContactSection';
@@ -20,22 +19,8 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 export default function App() {
-  // Intro plays once per browser tab session (close the tab to see it again).
-  const [introDone, setIntroDone] = useState(() => {
-    try {
-      return false;
-    } catch {
-      return false;
-    }
-  });
-  const finishIntro = () => {
-    try {
-      void 0;
-    } catch {
-      /* ignore */
-    }
-    setIntroDone(true);
-  };
+  const [introDone, setIntroDone] = useState(false);
+  const finishIntro = () => setIntroDone(true);
 
 
   return (
@@ -54,7 +39,7 @@ export default function App() {
       {/* Main Agency Sections */}
       <main className="relative z-10 flex flex-col">
         {/* 1. Hero Section */}
-        <HeroSection />
+        <HeroSection logoReady={introDone} />
 
         {/* 2. About Us Section */}
         <AboutSection />
@@ -65,10 +50,7 @@ export default function App() {
         {/* 4. Why Choose Us Section */}
         <WhyChooseUsSection />
 
-        {/* 5. Portfolio Section */}
-        <PortfolioSection />
-
-        {/* 6. Working Process Section */}
+        {/* 5. Working Process Section */}
         <ProcessSection />
 
         {/* 7. Dedicated Founder Spotlight */}

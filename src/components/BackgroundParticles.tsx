@@ -107,7 +107,8 @@ export const BackgroundParticles: React.FC = () => {
       }
 
       // Draw and update particles
-      particles.forEach((p) => {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         if (!isMobile) {
           const dx = p.x - mouseX;
           const dy = p.y - mouseY;
@@ -128,14 +129,13 @@ export const BackgroundParticles: React.FC = () => {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        ctx.save();
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
         ctx.globalAlpha = p.alpha;
         ctx.fill();
-        ctx.restore();
-      });
+      }
+      ctx.globalAlpha = 1;
 
       animationFrameId = requestAnimationFrame(render);
     };

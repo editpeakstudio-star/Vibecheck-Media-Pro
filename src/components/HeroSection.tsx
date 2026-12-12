@@ -1,9 +1,14 @@
 import React from 'react';
-import { ArrowRight, MessageSquare, ShieldCheck, Check, Sparkles, Rocket, Video, TrendingUp } from 'lucide-react';
-import { BRAND, getWhatsAppUrl } from '../data/agencyData';
+import { ArrowRight, MessageSquare } from 'lucide-react';
+import { getWhatsAppUrl } from '../data/agencyData';
 import { soundManager } from '../utils/audio';
+import VibeCheckLogo from './VibeCheckLogo';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  logoReady?: boolean;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ logoReady = true }) => {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     soundManager.playClickSound();
@@ -32,11 +37,8 @@ export const HeroSection: React.FC = () => {
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         
-        {/* Main 2-Column Asymmetric Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* Left Column: Heading & Value Proposition (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left">
+        {/* Hero Content Column */}
+        <div className="max-w-4xl mx-auto flex flex-col justify-center text-left">
             
             {/* Pill Kicker with Cyan Glowing Dot matching reference */}
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#080E18] border border-[#1E344A] text-xs font-mono font-bold tracking-wider text-[#00D9FF] mb-6 shadow-[0_0_15px_rgba(0,217,255,0.2)] w-fit">
@@ -44,6 +46,18 @@ export const HeroSection: React.FC = () => {
               <span>CREATIVE DIGITAL AGENCY</span>
               <span className="text-[#1E344A]" aria-hidden="true">/</span>
               <span className="text-[#8493A8]">EST. 2026</span>
+            </div>
+
+            {/* VC Logo placed immediately before the main heading */}
+            <div
+              className={`w-full flex justify-center mb-5 sm:mb-6 hero-vc-logo-enter ${
+                logoReady ? 'is-ready' : ''
+              }`}
+            >
+              <div className="relative inline-flex items-center justify-center">
+                <div aria-hidden="true" className="hero-vc-logo-aura pointer-events-none" />
+                <VibeCheckLogo animate={false} className="hero-vc-logo relative z-10" />
+              </div>
             </div>
 
             {/* Oversized Headline matching Reference Style */}
@@ -106,84 +120,6 @@ export const HeroSection: React.FC = () => {
             </div>
 
           </div>
-
-          {/* Right Column: Founder & Studio Showcase (Reference Card Style) */}
-          <div className="lg:col-span-5 relative flex justify-center items-center">
-            
-            {/* Reference Card Container with Glowing Cyan Borders */}
-            <div className="relative w-full max-w-md reference-card p-2 sm:p-3 overflow-hidden">
-              <div className="rounded-[1.75rem] overflow-hidden bg-[#080E18]">
-                
-                {/* Founder Image Frame */}
-                <div className="relative aspect-[4/3] sm:aspect-square overflow-hidden bg-[#03070D] group">
-                  <img
-                    src={BRAND.founderBannerImage}
-                    alt="Ravi Chauhan - Founder of VibeCheck Media"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    loading="eager"
-                    decoding="async"
-                    width="600"
-                    height="600"
-                  />
-                  
-                  {/* Dark Vignette Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080E18] via-[#080E18]/40 to-transparent" />
-
-                  {/* Corner Badge */}
-                  <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101B2A]/90 backdrop-blur-md border border-[#1E344A] text-[11px] font-mono font-bold text-[#F8FAFC]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#00D9FF]" />
-                    <span>FOUNDER & DIRECTOR</span>
-                  </div>
-
-                  {/* Status Indicator */}
-                  <div className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#101B2A]/90 backdrop-blur-md border border-[#1E344A] text-[11px] font-mono text-[#00D9FF]">
-                    <span className="w-2 h-2 rounded-full bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]" />
-                    <span>DIRECTOR-LED</span>
-                  </div>
-                </div>
-
-                {/* Information Card Body */}
-                <div className="p-6 text-left">
-                  <div className="flex items-center justify-between mb-2">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-black text-[#F8FAFC] tracking-tight">
-                        {BRAND.founder}
-                      </h3>
-                      <p className="text-xs font-mono font-bold tracking-wider text-[#00D9FF] uppercase mt-0.5">
-                        FOUNDER — VIBECHECK MEDIA
-                      </p>
-                    </div>
-
-                    <a
-                      href={BRAND.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-mono text-[#B7C4D5] hover:text-[#00D9FF] border border-[#1E344A] rounded-full px-3 py-1 bg-[#101B2A] transition-colors"
-                    >
-                      {BRAND.instagramHandle}
-                    </a>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-[#B7C4D5] leading-relaxed mt-3">
-                    "Driven by creativity, digital innovation, and a passion for building meaningful brands that command real attention."
-                  </p>
-
-                  {/* Trust Markers */}
-                  <div className="mt-5 pt-4 border-t border-[#1E344A] flex items-center justify-between text-[11px] font-mono text-[#8493A8]">
-                    <span className="flex items-center gap-1.5 text-[#B7C4D5]">
-                      <Check className="w-3.5 h-3.5 text-[#00D9FF]" />
-                      Full-Service Production
-                    </span>
-                    <span>Pan-India & Global</span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
-        </div>
 
         {/* Full-Width Quantitative Proof Ribbon */}
         <div className="mt-16 sm:mt-20 pt-8 border-t border-[#1E344A] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-left">

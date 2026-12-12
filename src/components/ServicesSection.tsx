@@ -14,15 +14,12 @@ import {
   Layers,
   Sparkles,
   Code,
-  Globe,
   Compass,
-  TrendingUp,
   PenTool,
   Share2,
   Building2,
   Smartphone,
   Box,
-  Video,
 } from 'lucide-react';
 import { SERVICES, getWhatsAppUrl } from '../data/agencyData';
 import { soundManager } from '../utils/audio';
@@ -38,7 +35,7 @@ const SERVICE_VISUALS: Record<string, string> = {
 };
 
 // Feature icon resolver
-const getFeatureIcon = (featureName: string, serviceId: string) => {
+const getFeatureIcon = (featureName: string) => {
   const lower = featureName.toLowerCase();
   if (lower.includes('instagram') || lower.includes('reel')) return Instagram;
   if (lower.includes('talking') || lower.includes('head') || lower.includes('interview')) return User;
@@ -88,7 +85,7 @@ export const ServicesSection: React.FC = () => {
 
         {/* Large Futuristic Service Cards Stack (Exact Reference Blueprint) */}
         <div className="space-y-12 sm:space-y-16">
-          {SERVICES.map((service, idx) => {
+          {SERVICES.map((service) => {
             const visualImage = SERVICE_VISUALS[service.id] || SERVICE_VISUALS['video-editing'];
             const whatsappUrl = getWhatsAppUrl(service.whatsappMessage);
 
@@ -131,7 +128,7 @@ export const ServicesSection: React.FC = () => {
                     {/* Stacked 6 Feature Capsules with Icons and Chevron */}
                     <div className="space-y-2.5 mb-8">
                       {service.capabilities.map((cap, cIdx) => {
-                        const CapIcon = getFeatureIcon(cap, service.id);
+                        const CapIcon = getFeatureIcon(cap);
                         return (
                           <div
                             key={cIdx}
@@ -194,7 +191,7 @@ export const ServicesSection: React.FC = () => {
                         src={visualImage}
                         alt={`${service.title} 3D Illustration`}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         width="500"
                         height="500"

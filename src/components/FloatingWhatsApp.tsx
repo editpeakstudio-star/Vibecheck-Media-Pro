@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp, X, MessageSquare } from 'lucide-react';
-import { BRAND, getWhatsAppUrl } from '../data/agencyData';
+import { getWhatsAppUrl } from '../data/agencyData';
 import { soundManager } from '../utils/audio';
 
 export const FloatingWhatsApp: React.FC = () => {
