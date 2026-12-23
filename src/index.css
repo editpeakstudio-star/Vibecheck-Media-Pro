@@ -192,16 +192,44 @@
   background: radial-gradient(circle, #00D9FF 0%, #168BFF 60%, transparent 80%);
 }
 
-/* Homepage Hero VC Logo (reuses VibeCheckLogo SVG without altering intro styling) */
+/* Homepage Hero VC Logo (reuses VibeCheckLogo lockup with #000000 container) */
 .hero-vc-logo.vc-logo {
-  width: clamp(168px, 44vw, 245px);
-  aspect-ratio: 780 / 440;
+  width: clamp(248px, 72vw, 336px);
+  padding: clamp(1rem, 3vw, 1.35rem) clamp(1.35rem, 4.5vw, 2rem) clamp(1.15rem, 3.2vw, 1.5rem);
   margin: 0 auto;
+  background-color: #000000;
+  border: 1px solid rgba(30, 52, 74, 0.9);
+  border-radius: 1.25rem;
+  box-shadow: 0 0 32px rgba(0, 217, 255, 0.2), inset 0 0 18px rgba(0, 217, 255, 0.06);
+}
+
+.hero-vc-logo.vc-logo .vc-logo-symbol {
+  width: 76%;
 }
 
 .hero-vc-logo.vc-logo svg {
   filter: drop-shadow(0 0 18px rgba(0, 217, 255, 0.42))
           drop-shadow(0 0 36px rgba(22, 139, 255, 0.24));
+}
+
+.hero-vc-logo.vc-logo .vc-wordmark {
+  margin-top: -0.35rem;
+}
+
+.hero-vc-logo.vc-logo .vc-wordmark-title {
+  font-size: clamp(1.55rem, 5.2vw, 2.15rem);
+}
+
+.hero-vc-logo.vc-logo .vc-wordmark-sub {
+  width: 78%;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.hero-vc-logo.vc-logo .vc-wordmark-media {
+  font-size: clamp(0.6rem, 1.8vw, 0.76rem);
+  letter-spacing: 0.45em;
+  padding-left: 0.45em;
 }
 
 .hero-vc-logo-aura {

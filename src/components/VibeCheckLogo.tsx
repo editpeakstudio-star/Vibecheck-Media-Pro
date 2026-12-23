@@ -84,7 +84,19 @@ export default function VibeCheckLogo({ animate = true, sound = false, speed = 1
       className={`vc-logo ${animate ? '' : 'vc-static'} ${className}`.trim()}
       role="img"
       aria-label="VibeCheck Media logo"
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    >
+      <div className="vc-logo-symbol" dangerouslySetInnerHTML={{ __html: svg }} />
+      <div className="vc-wordmark" aria-hidden="true">
+        <div className="vc-wordmark-title">
+          <span className="vc-wordmark-vibe">Vibe</span>{' '}
+          <span className="vc-wordmark-check">Check</span>
+        </div>
+        <div className="vc-wordmark-sub">
+          <span className="vc-wordmark-line vc-wordmark-line-left" />
+          <span className="vc-wordmark-media">MEDIA</span>
+          <span className="vc-wordmark-line vc-wordmark-line-right" />
+        </div>
+      </div>
+    </div>
   );
 }
